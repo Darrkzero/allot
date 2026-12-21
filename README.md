@@ -8,7 +8,7 @@ It's built on **NEAR Intents**: the [1Click API](https://docs.near-intents.org/)
 
 **Hackathon tracks:** `realworld` (main) · `privacy` · `security` · `open`
 
-> **Live:** [allot-production-6f6143df.up.railway.app](https://allot-production-6f6143df.up.railway.app) · [try the demo](https://allot-production-6f6143df.up.railway.app/demo) (no wallet needed) · [Demo video on X](https://x.com/Darrkzero/status/2121193219119612271)
+> **Demo:** [watch the demo video on X](https://x.com/Darrkzero/status/2121193219119612271), or [run it locally](#try-it-in-60-seconds-no-wallet-no-money-no-keys) in about a minute (no wallet or keys needed). The hackathon deployment on Railway is no longer online.
 
 ---
 
@@ -25,7 +25,7 @@ Allot answers all four with one link: the client pays from any chain, the money 
 
 ## Try it in 60 seconds: no wallet, no money, no keys
 
-Open the live demo: **[allot-production-6f6143df.up.railway.app/demo](https://allot-production-6f6143df.up.railway.app/demo)**. Or run it locally (Node.js 24+):
+Run it locally (Node.js 24+):
 
 ```bash
 npm install
@@ -37,22 +37,22 @@ The demo and the fee preview need no wallet and no API keys: they use public 1Cl
 
 | Do | You'll see |
 |---|---|
-| Open **[/demo](https://allot-production-6f6143df.up.railway.app/demo)** | A payment link for a sample business, "Ada Design Studio", and a **live** NEAR price for paying $250 in ETH on Arbitrum. |
+| Open **/demo** | A payment link for a sample business, "Ada Design Studio", and a **live** NEAR price for paying $250 in ETH on Arbitrum. |
 | Change the amount or currency | The price and every pot's estimate update live. |
 | Look at **Ada's pots** | What actually arrives in each pot after fees: Spending (USDC on Base), Taxes (🔒 private, USDC on Arbitrum) and Savings (BTC). Small Bitcoin amounts show a visibly higher fee and ~8 min. |
 | Press **Simulate payment** | The payment journey, then the exact steps the real split engine runs per pot: *making private → converting → sending*. Timed from NEAR's own estimates, so Bitcoin finishes last. |
 | Press **Send Ada's money to a stranger** | The real `403 policy_destination_denied` that NEAR returned when we tried this on mainnet. |
-| Open **[/create](https://allot-production-6f6143df.up.railway.app/create)**, give a Bitcoin pot 2% | The "If you're paid $1,000" card shows what arrives per pot; the tiny Bitcoin pot turns amber with its fee, several percent (Bitcoin's network fee on a $20 payout). |
+| Open **/create**, give a Bitcoin pot 2% | The "If you're paid $1,000" card shows what arrives per pot; the tiny Bitcoin pot turns amber with its fee, several percent (Bitcoin's network fee on a $20 payout). |
 
 Without a 1Click partner key, quotes include 1Click's default fee, so numbers differ slightly from a configured deployment.
 
 ## The full flow: create a real payment link
 
-**On the live site you only need a device with a passkey** (Windows Hello, Touch ID or Face ID, or an Android phone or iPhone): no keys, no wallet extension, no funds. Creating a link makes a **real, empty, policy-locked wallet on NEAR mainnet**, so use your own wallet addresses for the pots: anything paid to the link is paid out to them. To run this flow locally instead, fill in the keys from [.env.example](.env.example).
+**First fill in the keys from [.env.example](.env.example).** After that you only need a device with a passkey (Windows Hello, Touch ID or Face ID, or an Android phone or iPhone): no wallet extension, no funds. Creating a link makes a **real, empty, policy-locked wallet on NEAR mainnet**, so use your own wallet addresses for the pots: anything paid to the link is paid out to them.
 
 | Step | Do | You'll see |
 |---|---|---|
-| 1 | Open **[/create](https://allot-production-6f6143df.up.railway.app/create)**: your name, a link name, and up to 5 pots (name, share, payout currency, your wallet address). Optionally switch a pot to **Private**. | A live "If you're paid $1,000" preview with fees. Private isn't offered where NEAR can't route it (USDT on Tron, TON, BNB Chain). |
+| 1 | Open **/create**: your name, a link name, and up to 5 pots (name, share, payout currency, your wallet address). Optionally switch a pot to **Private**. | A live "If you're paid $1,000" preview with fees. Private isn't offered where NEAR can't route it (USDT on Tron, TON, BNB Chain). |
 | 2 | Press **Create my payment link**, then **Confirm with passkey** twice | Three passkey prompts: create the passkey; confirm your pots (creates the wallet with its policy); turn on auto-split (grants Allot's server permission to act *inside* that policy). Then "Your payment link is live" with your `/pay/<link name>` address. |
 | 3 | Open **/pay/&lt;link name&gt;** as a client: enter an amount, pick a currency, add a refund address, press **Continue to payment** | Six one-tap currencies (or search all of them) and an exact live price, then a payment address and QR code, valid for 3 days. Nothing is charged unless funds are sent. |
 | 4 | Stay on that page, **/pay/status/&lt;id&gt;** | "Waiting for your payment", then once paid, each pot's progress, with the private pot shown only as "🔒 Private pot · 20%". |
